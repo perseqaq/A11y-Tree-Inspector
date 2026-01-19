@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Tree Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>A11y Tree Inspector</h1>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="getPartialTreeBtn" class="btn primary">
+          <span class="icon">🎯</span>
+          Interesting Only
+        </button>
+        <button id="getFullTreeBtn" class="btn secondary">
+          <span class="icon">🌳</span>
+          Full Tree
+        </button>
+        <button id="refreshBtn" class="btn secondary">
+          <span class="icon">🔄</span>
+          Refresh
+        </button>
+        <button id="copyBtn" class="btn secondary" disabled>
+          <span class="icon">📋</span>
+          Copy JSON
+        </button>
+      </div>
+
+      <div class="stats" id="stats" style="display: none;">
+        <div class="stat-item">
+          <span class="stat-label">Nodes:</span>
+          <span class="stat-value" id="nodeCount">0</span>
+        </div>
+      </div>
+
+      <div class="tree-container" id="treeContainer">
+        <div class="placeholder">
+          <p>Click "Get Full Tree" to inspect the accessibility tree of the current page.</p>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search by role, name, or description..." />
+      </div>
+    </main>
+
+    <footer>
+      <div class="info">
+        <span id="pageInfo">No page loaded</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

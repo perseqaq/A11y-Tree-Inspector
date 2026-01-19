@@ -1,0 +1,21 @@
+{
+  "name": "take-snap",
+  "version": "1.0.0",
+  "description": "Chrome Extension to inspect accessibility tree",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run build:ts && bun run build:copy",
+    "build:ts": "bun build src/background.ts src/content.ts src/popup.ts --outdir dist/src --target browser && bun build src/popup.css --outdir dist/src",
+    "build:copy": "bun run scripts/copy-assets.ts",
+    "dev": "bun run build && echo 'Extension built! Load dist/ in chrome://extensions/'",
+    "watch": "bun --watch src/background.ts src/content.ts src/popup.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/chrome": "^0.0.254"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

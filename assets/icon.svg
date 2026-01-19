@@ -1,0 +1,15 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="24" fill="#4285f4"/>
+  <g transform="translate(24, 24)">
+    <!-- Tree trunk -->
+    <rect x="52" y="70" width="16" height="30" rx="2" fill="#8B4513"/>
+    <!-- Tree foliage -->
+    <circle cx="40" cy="50" r="20" fill="#34A853"/>
+    <circle cx="60" cy="40" r="22" fill="#34A853"/>
+    <circle cx="80" cy="50" r="20" fill="#34A853"/>
+    <circle cx="60" cy="60" r="18" fill="#34A853"/>
+    <!-- Accessibility icon (person) -->
+    <circle cx="60" cy="75" r="8" fill="white"/>
+    <path d="M52 90 L60 82 L68 90 L68 100 L52 100 Z" fill="white"/>
+  </g>
+</svg>

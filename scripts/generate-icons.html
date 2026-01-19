@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+</head>
+<body>
+  <h1>A11y Tree Inspector - Icon Generator</h1>
+  <p>Click the buttons below to download PNG icons:</p>
+  <button onclick="downloadIcon(16)">Download 16x16</button>
+  <button onclick="downloadIcon(48)">Download 48x48</button>
+  <button onclick="downloadIcon(128)">Download 128x128</button>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <script>
+    function drawIcon(size) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      const radius = size * 0.2;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fillStyle = '#4285f4';
+      ctx.fill();
+
+      // Offset for center content
+      const offset = size * 0.2;
+      const scale = size / 128;
+
+      // Tree trunk
+      ctx.fillStyle = '#8B4513';
+      ctx.fillRect(
+        offset + 52 * scale,
+        offset + 70 * scale,
+        16 * scale,
+        30 * scale
+      );
+
+      // Tree foliage
+      ctx.fillStyle = '#34A853';
+
+      // Left circle
+      ctx.beginPath();
+      ctx.arc(
+        offset + 40 * scale,
+        offset + 50 * scale,
+        20 * scale,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Top circle
+      ctx.beginPath();
+      ctx.arc(
+        offset + 60 * scale,
+        offset + 40 * scale,
+        22 * scale,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Right circle
+      ctx.beginPath();
+      ctx.arc(
+        offset + 80 * scale,
+        offset + 50 * scale,
+        20 * scale,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Bottom circle
+      ctx.beginPath();
+      ctx.arc(
+        offset + 60 * scale,
+        offset + 60 * scale,
+        18 * scale,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Accessibility person (white)
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(
+        offset + 60 * scale,
+        offset + 75 * scale,
+        8 * scale,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Person body
+      ctx.beginPath();
+      ctx.moveTo(offset + 52 * scale, offset + 90 * scale);
+      ctx.lineTo(offset + 60 * scale, offset + 82 * scale);
+      ctx.lineTo(offset + 68 * scale, offset + 90 * scale);
+      ctx.lineTo(offset + 68 * scale, offset + 100 * scale);
+      ctx.lineTo(offset + 52 * scale, offset + 100 * scale);
+      ctx.closePath();
+      ctx.fill();
+
+      return canvas;
+    }
+
+    function downloadIcon(size) {
+      const canvas = drawIcon(size);
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = url;
+      link.click();
+    }
+  </script>
+</body>
+</html>
